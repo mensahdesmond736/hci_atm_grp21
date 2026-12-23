@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATM Prototype - HCI Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="atm-machine">
+    <div class="atm-header">
+      <div class="brand">GROUP 21 <span>ATM</span></div>
+      <div class="status-dot"><span></span> Online (Demo)</div>
+    </div>
+
+    <div class="atm-screen">
+      <!-- 1. Welcome / Insert Card -->
+      <section id="screen-welcome" class="screen active">
+        <h1>Welcome to Group 21 Bank</h1>
+        <p class="subtitle">Please insert your ATM card to begin your transaction.</p>
+        <div class="card-slot-visual">💳</div>
+        <button class="btn primary large" onclick="goToScreen('screen-pin')">Insert Card</button>
+        <p class="hint">Demo PIN: <strong>1234</strong></p>
+      </section>
+
+      <!-- 2. PIN Entry -->
+      <section id="screen-pin" class="screen">
+        <h2>Enter Your 4-Digit PIN</h2>
+        <p id="pin-error" class="error-msg"></p>
+        <div class="pin-display" id="pin-display">_ _ _ _</div>
+
+        <div class="keypad">
+          <button onclick="enterDigit('1')">1</button>
+          <button onclick="enterDigit('2')">2</button>
+          <button onclick="enterDigit('3')">3</button>
+          <button onclick="enterDigit('4')">4</button>
+          <button onclick="enterDigit('5')">5</button>
+          <button onclick="enterDigit('6')">6</button>
+          <button onclick="enterDigit('7')">7</button>
+          <button onclick="enterDigit('8')">8</button>
+          <button onclick="enterDigit('9')">9</button>
+          <button class="btn-clear" onclick="clearPin()">Clear</button>
+          <button onclick="enterDigit('0')">0</button>
+          <button class="btn-enter" onclick="verifyPin()">Enter</button>
+        </div>
+
+        <button class="btn link" onclick="ejectCard()">Cancel &amp; Eject Card</button>
+      </section>
+
+      <!-- 3. Main Menu -->
+      <section id="screen-menu" class="screen">
+        <h2>Select a Transaction</h2>
+        <p class="subtitle">Account: Savings (**** 4821)</p>
+        <div class="menu-grid">
+          <button class="btn menu-btn" onclick="goToScreen('screen-withdraw')">Withdraw Cash</button>
+          <button class="btn menu-btn" onclick="showBalance()">Check Balance</button>
+          <button class="btn menu-btn" onclick="goToScreen('screen-deposit')">Deposit Cash</button>
+          <button class="btn menu-btn danger" onclick="ejectCard()">Exit &amp; Take Card</button>
+        </div>
+      </section>
+
+      <!-- 4. Withdraw Cash -->
+      <section id="screen-withdraw" class="screen">
+        <h2>Withdraw Cash</h2>
+        <p id="withdraw-error" class="error-msg"></p>
+        <div class="amount-grid">
+          <button class="btn option" onclick="withdraw(100)">GH₵ 100</button>
+          <button class="btn option" onclick="withdraw(200)">GH₵ 200</button>
+          <button class="btn option" onclick="withdraw(500)">GH₵ 500</button>
+          <button class="btn option" onclick="withdraw(1000)">GH₵ 1,000</button>
+        </div>
+        <div class="custom-input">
+          <input type="number" id="custom-withdraw" placeholder="Other amount (GH₵)" min="10" />
+          <button class="btn primary" onclick="withdrawCustom()">Withdraw</button>
+        </div>
+        <button class="btn link" onclick="goToScreen('screen-menu')">← Back to Menu</button>
+      </section>
+
+      <!-- 5. Check Balance -->
+      <section id="screen-balance" class="screen">
+        <h2>Available Balance</h2>
+        <div class="balance-box" id="balance-amount">GH₵ 2,500.00</div>
+        <p class="subtitle">Account: Savings (**** 4821)</p>
+        <div class="btn-row">
+          <button class="btn primary" onclick="goToScreen('screen-menu')">Another Transaction</button>
+          <button class="btn secondary" onclick="ejectCard()">Exit</button>
+        </div>
+      </section>
+
+      <!-- 6. Deposit Cash -->
+      <section id="screen-deposit" class="screen">
+        <h2>Deposit Cash</h2>
+        <p id="deposit-error" class="error-msg"></p>
+        <div class="custom-input">
+          <input type="number" id="custom-deposit" placeholder="Enter amount (GH₵)" min="10" />
+          <button class="btn primary" onclick="depositCash()">Deposit</button>
+        </div>
+        <button class="btn link" onclick="goToScreen('screen-menu')">← Back to Menu</button>
+      </section>
+
+      <!-- 7. Receipt / Success -->
+      <section id="screen-receipt" class="screen">
+        <h2>Transaction Successful</h2>
+        <div class="receipt-box" id="receipt-details"></div>
+        <div class="btn-row">
+          <button class="btn primary" onclick="goToScreen('screen-menu')">Another Transaction</button>
+          <button class="btn secondary" onclick="ejectCard()">Take Card &amp; Exit</button>
+        </div>
+      </section>
+
+      <!-- 8. Card Locked / Error -->
+      <section id="screen-locked" class="screen">
+        <h2 class="danger-text">Card Temporarily Locked</h2>
+        <p class="subtitle">Too many incorrect PIN attempts. Please contact your bank branch for assistance.</p>
+        <button class="btn primary" onclick="resetDemo()">Reset Demo</button>
+      </section>
+    </div>
+
+    <div class="atm-footer">
+      Always shield your PIN and remember to take your card and receipt.
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
