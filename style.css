@@ -273,3 +273,14 @@ h2 {
   color: #334155;
   padding-top: 12px;
 }
+
+.confirm-box {
+  background: #082f49;
+  border: 2px solid #f59e0b;
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 380px;
+  margin: 0 auto 24px;
+  font-size: 1.15rem;
+  line-height: 1.8;
+}

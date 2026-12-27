@@ -98,6 +98,17 @@
         <button class="btn link" onclick="goToScreen('screen-menu')">← Back to Menu</button>
       </section>
 
+      <!-- 6b. Confirm Transaction -->
+      <section id="screen-confirm" class="screen">
+        <h2>Confirm Transaction</h2>
+        <p class="subtitle">Please check the details below before proceeding.</p>
+        <div class="confirm-box" id="confirm-details"></div>
+        <div class="btn-row">
+          <button class="btn primary" onclick="executeConfirmedTransaction()">Confirm</button>
+          <button class="btn secondary" onclick="cancelConfirmation()">Cancel &amp; Go Back</button>
+        </div>
+      </section>
+
       <!-- 7. Receipt / Success -->
       <section id="screen-receipt" class="screen">
         <h2>Transaction Successful</h2>

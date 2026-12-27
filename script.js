@@ -131,3 +131,62 @@ function resetDemo() {
   balance = 2500.0;
   ejectCard();
 }
+
+let pendingTransaction = null;
+
+function askConfirmation(type, amount, returnScreen) {
+  pendingTransaction = { type, amount, returnScreen };
+  document.getElementById("confirm-details").innerHTML = `
+    <strong>Type:</strong> ${type}<br>
+    <strong>Amount:</strong> ${formatMoney(amount)}
+  `;
+  goToScreen("screen-confirm");
+}
+
+function executeConfirmedTransaction() {
+  if (!pendingTransaction) return;
+
+  const { type, amount } = pendingTransaction;
+  if (type === "Cash Withdrawal") {
+    balance -= amount;
+    document.getElementById("custom-withdraw").value = "";
+  } else if (type === "Cash Deposit") {
+    balance += amount;
+    document.getElementById("custom-deposit").value = "";
+  }
+
+  pendingTransaction = null;
+  showReceipt(type, amount);
+}
+
+function cancelConfirmation() {
+  const target = pendingTransaction ? pendingTransaction.returnScreen : "screen-menu";
+  pendingTransaction = null;
+  goToScreen(target);
+}
+
+function withdraw(amount) {
+  if (isNaN(amount) || amount <= 0) {
+    document.getElementById("withdraw-error").textContent = "Enter a valid amount.";
+    return;
+  }
+  if (amount > balance) {
+    document.getElementById("withdraw-error").textContent = "Insufficient balance.";
+    return;
+  }
+  askConfirmation("Cash Withdrawal", amount, "screen-withdraw");
+}
+
+function withdrawCustom() {
+  const value = parseFloat(document.getElementById("custom-withdraw").value);
+  withdraw(value);
+}
+
+function depositCash() {
+  const value = parseFloat(document.getElementById("custom-deposit").value);
+  if (isNaN(value) || value <= 0) {
+    document.getElementById("deposit-error").textContent = "Enter a valid deposit amount.";
+    return;
+  }
+  askConfirmation("Cash Deposit", value, "screen-deposit");
+}
